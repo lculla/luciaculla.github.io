@@ -1,21 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi proyecto</title>
-  <!-- El nombre tiene que coincidir con el del archivo: style.css -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c7fa65" />
+    <title>Little Time — una tarde para cuidar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="y2k-skin">
+    <div class="browser-window">
+      <header class="browser-topbar"><div class="browser-brand"><span class="brand-mark">✦</span> little time <span class="brand-caption">· una pequeña aventura</span></div><div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div></header>
+      <div class="browser-toolbar"><span class="toolbar-lock">✿</span><span class="address-pill">mis-mensajes.local / little-time</span><span class="toolbar-spark">✧</span></div>
+    <main id="app" class="app-shell">
+      <section class="screen screen-data-intro is-visible" id="screen-data-intro" aria-labelledby="data-intro-title">
+        <div class="data-intro-card">
+          <div class="eyebrow"><span class="pixel-dot"></span> ANTES DE EMPEZAR</div>
+          <h1 id="data-intro-title">¿De dónde salen estos 44 minutos?</h1>
+          <div class="intro-chat" aria-label="Cómo se estima el tiempo ahorrado">
+            <p class="intro-bubble bubble-one"><span class="bubble-dot"></span>En sus conversaciones, Lucía abrevia unas <strong>23 veces al día</strong>, de media.</p>
+            <p class="intro-bubble bubble-two"><span class="bubble-dot"></span>Así escribe alrededor de <strong>49 caracteres menos cada día.</strong></p>
+            <p class="intro-bubble bubble-three"><span class="bubble-dot"></span>A 200 caracteres por minuto, son unos <strong>15 segundos diarios</strong> de escritura.</p>
+            <p class="intro-bubble bubble-four"><span class="bubble-dot"></span>En seis meses, esa media equivale a: <strong>unos 44 minutos.</strong></p>
+          </div>
+          <p class="intro-footnote">Proyección basada en 1.286 días analizados; no corresponde a un año observado.</p>
+        </div>
+        <button class="intro-next" id="intro-next" type="button" aria-label="Continuar al inicio del juego">↓</button>
+        <div class="screen-footer"><span>LITTLE TIME</span><span>01 / 04</span></div>
+      </section>
 
-  <h1>Lo que no escribí</h1>
-  <p>Todo lo que me he ahorrado abreviando en whatsapp.</p>
+      <section class="screen screen-start" id="screen-start" aria-labelledby="game-title" hidden>
+        <div class="start-card">
+          <div class="eyebrow"><span class="pixel-dot"></span> UNA PEQUEÑA AVENTURA</div>
+          <h1 id="game-title">LITTLE <span>TIME</span></h1>
+          <p class="start-copy">Descubre todo lo que puedes hacer</p>
+          <div class="start-scene" id="pet-selector" aria-label="Elige una de las tres cajas">
+            <div class="sparkle sparkle-one">✦</div>
+            <div class="sparkle sparkle-two">✦</div>
+            <button type="button" class="pet-choice-arrow pet-choice-prev" id="pet-prev" aria-label="Mascota anterior">‹</button>
+            <div class="parcel-track" id="parcel-track"></div>
+            <button type="button" class="pet-choice-arrow pet-choice-next" id="pet-next" aria-label="Siguiente mascota">›</button>
+            <span class="start-shadow"></span>
+          </div>
+          <button class="button button-primary button-start" id="start-button" type="button">
+            <span>START</span>
+          </button>
+          <p class="micro-copy">Usa las flechas para elegir una caja</p>
+        </div>
+        <div class="screen-footer"><span>LITTLE TIME</span><span>02 / 04</span></div>
+      </section>
 
-  <button id="boton">Ver mi pregunta</button>
-  <p id="texto" hidden>¿Cuánto esfuerzo de escritura me ahorro al abreviar en WhatsApp, y qué significa esa cifra en comparación con textos o tareas cotidianas?.</p>
+      <section class="screen screen-reveal" id="screen-reveal" aria-labelledby="reveal-title" hidden>
+        <div class="reveal-card">
+          <div class="eyebrow"><span class="pixel-dot"></span> ALGO SE ESTÁ DESPERTANDO</div>
+          <div class="reveal-scene">
+            <div class="reveal-rays" aria-hidden="true"></div>
+            <div class="pet pet-reveal pet-skin-rose" id="reveal-pet" data-pet="rose" aria-label="La conejita">
+              <span class="pet-tail" aria-hidden="true"></span>
+              <span class="pet-ears"><i></i><b></b></span>
+              <span class="pet-body"><i class="pet-eye eye-left"></i><i class="pet-eye eye-right"></i><i class="pet-blush blush-left"></i><i class="pet-blush blush-right"></i><i class="pet-mouth"></i></span>
+              <span class="pet-feet"><i></i><b></b></span>
+            </div>
+            <div class="reveal-box" aria-hidden="true"><span></span><i></i></div>
+            <div class="reveal-glint glint-a" aria-hidden="true">✦</div>
+            <div class="reveal-glint glint-b" aria-hidden="true">✦</div>
+          </div>
+          <h2 id="reveal-title">¡Tienes tiempo!</h2>
+          <p class="reveal-copy">Según el promedio de las conversaciones analizadas de Lucía, sus abreviaciones podrían ahorrarle aproximadamente 44 minutos en seis meses.</p>
+          <p class="time-note"><strong>44 MINUTOS</strong> · ESTIMACIÓN DE SEIS MESES<br>¡Vamos a descubrir qué puedes hacer!</p>
+          <button class="button button-primary" id="enter-button" type="button"><span>EMPEZAR</span><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="screen-footer"><span>LITTLE TIME</span><span>03 / 04</span></div>
+      </section>
 
-  <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js"></script>
-</body>
+      <section class="screen screen-game" id="screen-game" aria-label="Juego principal" hidden>
+        <header class="game-topbar">
+          <a class="wordmark" href="#start" id="home-button" aria-label="Volver al inicio">LITTLE<span>TIME</span></a>
+          <div class="top-message"><span class="pixel-dot"></span> UNA TARDE SOLO PARA VOSOTROS</div>
+          <button class="icon-button" id="restart-button" type="button" title="Empezar otra partida" aria-label="Empezar otra partida">↻</button>
+        </header>
+        <div class="game-layout">
+          <section class="room-column" aria-label="Habitación de la mascota">
+            <div class="room-heading">
+              <div><p class="eyebrow">TU RINCÓN</p><h2>Una tarde pequeñita</h2></div>
+              <span class="room-live"><i></i> EN CASA</span>
+            </div>
+            <div class="room" id="room">
+              <div class="room-wall">
+                <div class="window"><div class="window-sky"><span class="window-moon"></span><span class="window-star">✦</span></div><div class="window-landscape" aria-hidden="true"></div><i class="window-cross-v"></i><i class="window-cross-h"></i></div>
+                <div class="shelf shelf-one"><span class="shelf-book book-one"></span><span class="shelf-book book-two"></span><span class="shelf-plant">♣</span></div>
+                <div class="wall-clock"><span id="clock-number">44</span><small>MIN</small></div>
+                <div class="wall-art" id="wall-art" aria-label="Premios de la partida"></div>
+                <div class="wall-star star-a">✦</div><div class="wall-star star-b">✧</div>
+              </div>
+              <div class="room-floor"></div>
+              <div class="rug"></div>
+              <div class="plant-pot room-object" id="plant-pot" title="Una plantita"><i></i><b></b></div>
+              <div class="bed room-object"><span class="bed-pillow"></span><span class="bed-blanket"></span><span class="bed-leg"></span></div>
+              <div class="pet-stage" id="pet-stage">
+                <div class="pet pet-idle" id="pet-main" aria-label="La mascota">
+                  <span class="pet-tail" aria-hidden="true"></span>
+                  <span class="pet-ears"><i></i><b></b></span>
+                  <span class="pet-body"><i class="pet-eye eye-left"></i><i class="pet-eye eye-right"></i><i class="pet-blush blush-left"></i><i class="pet-blush blush-right"></i><i class="pet-mouth"></i></span>
+                  <span class="pet-feet"><i></i><b></b></span>
+                  <span class="pet-accessory" id="pet-accessory"></span>
+                </div>
+                <span class="pet-shadow"></span>
+              </div>
+              <div class="room-floor-label"><span>HABITACIÓN DE LA MASCOTA</span><span>PIXEL DAY · Nº 001</span></div>
+            </div>
+          </section>
+
+          <aside class="activity-column" aria-label="Tiempo y actividades">
+            <section class="time-card" aria-label="Tiempo y felicidad del personaje">
+              <div class="resource-pill time-pill">
+                <div class="time-total"><span id="remaining-time">44</span><span class="time-unit">minutos</span></div>
+                <div class="time-track" role="progressbar" aria-label="Tiempo restante" aria-valuemin="0" aria-valuemax="44" aria-valuenow="44" id="time-progress"><span id="time-fill"></span></div>
+              </div>
+              <div class="resource-pill happiness-pill">
+                <div class="mood-row"><span>FELICIDAD</span><strong><span id="mood-value">0</span>/100</strong></div>
+                <div class="mood-track" role="progressbar" aria-label="Felicidad del personaje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mood-progress"><span id="mood-fill"></span></div>
+              </div>
+            </section>
+            <button class="mini-game-button" id="open-minigame" type="button">MINIJUEGOS</button>
+            <div class="activity-header"><div><p class="eyebrow">ELIGE UN PLAN</p><h2>¿Qué hacemos?</h2></div><span class="plan-count" id="plan-count">0 planes</span></div>
+            <div class="activity-list" id="activity-list"></div>
+            <section class="little-log" aria-label="Planes de esta tarde"><div class="log-top"><span class="eyebrow">VUESTROS PLANES</span><span id="log-total">0</span></div><div class="log-items" id="log-items"><p class="log-empty">Todavía no hay ningún plan.</p></div></section>
+          </aside>
+        </div>
+        <footer class="game-footer"><span>44 min · estimación aproximada para seis meses</span><span>Hecho con un poquito de imaginación <i>✦</i></span></footer>
+        <dialog class="mini-dialog" id="mini-dialog" aria-labelledby="mini-title">
+          <div class="mini-card">
+            <button class="mini-close" id="close-minigame" type="button" aria-label="Cerrar minijuego">×</button>
+            <p class="eyebrow">MINIJUEGOS DE ABREVIACIONES</p><h2 id="mini-title">Gana minutos</h2>
+            <p class="mini-description" id="mini-description">Elige un minijuego. Puedes volver a jugar para ganar más minutos.</p>
+            <div class="mini-modes" id="mini-modes" aria-label="Elige un minijuego"></div>
+            <div class="memory-board" id="memory-board" hidden></div>
+            <div class="runner-game" id="runner-game" hidden>
+              <div class="runner-hud"><span id="runner-time">35 s</span><span id="runner-score">0 abreviaciones</span><span id="runner-lives">♥ ♥ ♥</span></div>
+              <canvas id="runner-canvas" width="760" height="320" aria-label="Juego de saltos: usa las flechas arriba y abajo para esquivar obstáculos y recoge abreviaciones"></canvas>
+              <p class="runner-instructions">↑ saltar las piedras · ↓ agacharte bajo las nubes</p>
+            </div>
+            <div class="mini-result" id="mini-result" hidden></div>
+            <button type="button" class="mini-again mini-return" id="mini-return" hidden>Volver a los minijuegos</button>
+            <button type="button" class="mini-end-session" id="finish-game-from-menu" hidden>Terminar la tarde</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="screen screen-end" id="screen-end" aria-labelledby="end-title" hidden>
+        <div class="end-card">
+          <div class="eyebrow"><span class="pixel-dot"></span> FIN DE LA TARDE</div>
+          <div class="end-mascot" aria-hidden="true">✦</div>
+          <h2 id="end-title">Qué bien lo hemos pasado.</h2>
+          <p class="end-copy" id="end-copy">Has ahorrado tiempo escribiendo. Ahora tienes tiempo para vivir otras cosas.</p>
+          <div class="recap-card">
+            <div class="recap-heading"><span>VUESTROS RECUERDOS</span><span id="recap-count">0 PLANES</span></div>
+            <div id="recap-list" class="recap-list"></div>
+            <div class="recap-total"><span>TIEMPO COMPARTIDO</span><strong><span id="spent-time">0</span> min</strong></div>
+            <div class="recap-leftover" id="recap-mood"></div>
+            <div class="recap-leftover" id="leftover-note" hidden></div>
+          </div>
+          <button class="button button-primary" id="play-again-button" type="button"><span>JUGAR OTRA VEZ</span><span aria-hidden="true">↻</span></button>
+          <p class="micro-copy">44 minutos es una estimación de seis meses basada en el promedio de las conversaciones analizadas.</p>
+        </div>
+        <div class="screen-footer"><span>LITTLE TIME</span><span>04 / 04</span></div>
+      </section>
+    </main>
+    </div>
+    <script src="game.js"></script>
+  </body>
 </html>
